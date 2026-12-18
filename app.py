@@ -35,9 +35,16 @@ plt.rcParams.update({
 })
 
 
+URL_SALINAN = "https://raw.githubusercontent.com/shaulaputri-tech/loancheck/main/loan_approval_dataset.csv"
 if not os.path.exists(FILE_DATA):
-    raise FileNotFoundError(
-        f"File {FILE_DATA} belum ada. Unduh dari {URL_SUMBER} lalu upload ke folder yang sama dengan notebook/app ini.")
+    # File belum ada di folder ini: ambil salinan file Kaggle yang disimpan di repo GitHub proyek
+    try:
+        import urllib.request
+        urllib.request.urlretrieve(URL_SALINAN, FILE_DATA)
+        print("Data diunduh dari repo GitHub proyek (salinan file Kaggle).")
+    except Exception as e:
+        raise FileNotFoundError(
+            f"File {FILE_DATA} belum ada dan gagal diunduh ({e}). Unduh dari {URL_SUMBER} lalu upload ke folder yang sama.")
 
 mentah = pd.read_csv(FILE_DATA)
 print(f"Ukuran data mentah : {mentah.shape[0]:,} baris x {mentah.shape[1]} kolom")

@@ -36,10 +36,10 @@ File `loan_approval_dataset.csv` harus diunduh dari Kaggle dan diletakkan di fol
 ```
 
 ## Cara menjalankan
-**Google Colab**
-1. Buka `loancheck_dashboard.ipynb` di Colab
-2. Upload `loan_approval_dataset.csv` ke folder `/content`
-3. Runtime → Run all. Link publik `*.gradio.live` muncul di bawah sel terakhir (berlaku sekitar 72 jam)
+**Google Colab (paling mudah)**
+1. Buka notebook di Colab: [https://colab.research.google.com/github/shaulaputri-tech/loancheck/blob/main/loancheck_dashboard.ipynb](https://colab.research.google.com/github/shaulaputri-tech/loancheck/blob/main/loancheck_dashboard.ipynb)
+2. Runtime → Run all (data otomatis diunduh dari repo ini)
+3. Tunggu 1–2 menit. Dashboard muncul di bawah sel terakhir, dan link publik `*.gradio.live` bisa dibuka di tab baru (berlaku sekitar 72 jam)
 
 **Komputer sendiri**
 ```bash
